@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis Comparativo: Daury Rosario & Vlad — Vida de Avivamiento</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap');
+
+  :root {
+    --gold: #C9922C;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5E6C8;
+    --ember: #8B1A1A;
+    --ember-light: #C0392B;
+    --deep: #0D0D0D;
+    --dark: #111111;
+    --surface: #1A1410;
+    --surface2: #231C14;
+    --border: rgba(201,146,44,0.25);
+    --text: #E8DCC8;
+    --text-dim: #A09070;
+    --fire: #FF6B35;
+    --spirit: #4A9EBF;
+    --spirit-light: #7EC8E3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* === HERO === */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 30% 50%, #1a0a00 0%, #0D0D0D 60%),
+                radial-gradient(ellipse at 70% 30%, #0a0d1a 0%, transparent 60%);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(201,146,44,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(74,158,191,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(139,26,26,0.05) 0%, transparent 70%);
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .flame-container {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to top, rgba(139,26,26,0.3) 0%, transparent 100%);
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 2rem; }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 1.5rem auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-top: 0.25rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === NAV === */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* === SECTIONS === */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-dim);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* === CHANNEL PROFILES === */
+  .profiles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  .profile-card {
+    background: var(--surface);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+
+  .profile-card.daury::before { background: linear-gradient(90deg, var(--ember), var(--gold)); }
+  .profile-card.vlad::before { background: linear-gradient(90deg, var(--spirit), var(--gold)); }
+
+  .profile-icon {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .profile-card.daury .profile-icon { background: rgba(139,26,26,0.3); }
+  .profile-card.vlad .profile-icon { background: rgba(74,158,191,0.2); }
+
+  .profile-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .profile-handle {
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .profile-desc {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .profile-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+  }
+  .tag.highlight { border-color: var(--gold); color: var(--gold-light); background: rgba(201,146,44,0.06); }
+
+  .profile-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+  }
+
+  .metric { text-align: center; }
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .metric-lbl { font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem; letter-spacing: 0.05em; }
+
+  /* === COMPARISON TABLE === */
+  .compare-table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+  .compare-table th {
+    background: var(--surface2);
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-weight: 400;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(201,146,44,0.1);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  .compare-table tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+  .compare-table tr:hover td { background: rgba(201,146,44,0.04); color: var(--text); }
+  .compare-table td:first-child { color: var(--text); font-weight: 500; }
+  .compare-table .daury-col { color: #E8A87C; }
+  .compare-table .vlad-col { color: var(--spirit-light); }
+
+  /* === THEMATIC CHART === */
+  .theme-chart { margin: 3rem 0; }
+
+  .theme-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 80px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .theme-name {
+    font-size: 0.8rem;
+    color: var(--text);
+    text-align: right;
+    letter-spacing: 0.03em;
+  }
+
+  .theme-bars { display: flex; gap: 4px; flex-direction: column; }
+
+  .bar-wrap { display: flex; align-items: center; gap: 8px; }
+
+  .bar {
+    height: 12px;
+    border-radius: 1px;
+    position: relative;
+    min-width: 4px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .bar.daury { background: linear-gradient(90deg, var(--ember), var(--gold)); }
+  .bar.vlad { background: linear-gradient(90deg, var(--spirit), var(--spirit-light)); }
+
+  .bar-label { font-size: 0.7rem; color: var(--text-dim); white-space: nowrap; }
+
+  .theme-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  .chart-legend {
+    display: flex; gap: 2rem; margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-dim); }
+  .legend-dot { width: 12px; height: 12px; border-radius: 2px; }
+  .legend-dot.daury { background: linear-gradient(90deg, var(--ember), var(--gold)); }
+  .legend-dot.vlad { background: linear-gradient(90deg, var(--spirit), var(--spirit-light)); }
+
+  /* === TIMELINE === */
+  .timeline { position: relative; padding: 2rem 0; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    align-items: start;
+  }
+
+  .timeline-left { text-align: right; }
+  .timeline-right { text-align: left; }
+
+  .timeline-node {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border: 1px solid var(--gold);
+    background: var(--surface);
+    margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-phase {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-body {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* === ENSEÑANZAS PRACTICAS === */
+  .practices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .practice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .practice-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .practice-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .practice-card:hover::after { opacity: 1; }
+
+  .practice-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,146,44,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+  }
+
+  .practice-category {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .practice-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .practice-body {
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .practice-steps { list-style: none; }
+  .practice-steps li {
+    display: flex; gap: 0.75rem; align-items: baseline;
+    font-size: 0.85rem; color: var(--text-dim);
+    margin-bottom: 0.5rem; font-weight: 300;
+  }
+  .practice-steps li::before {
+    content: '→';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+  }
+
+  .source-tag {
+    display: inline-flex;
+    gap: 0.4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    margin-right: 0.3rem;
+    margin-top: 1rem;
+  }
+  .source-tag.daury { border-color: rgba(139,26,26,0.5); color: #E8A87C; }
+  .source-tag.vlad { border-color: rgba(74,158,191,0.5); color: var(--spirit-light); }
+  .source-tag.both { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* === SYNERGY MAP === */
+  .synergy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  .syn-col {
+    background: var(--surface);
+    padding: 2rem;
+  }
+
+  .syn-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .syn-col:nth-child(1) .syn-col-title { color: #E8A87C; }
+  .syn-col:nth-child(2) .syn-col-title { color: var(--gold-light); text-align: center; }
+  .syn-col:nth-child(3) .syn-col-title { color: var(--spirit-light); text-align: right; }
+
+  .syn-item {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .syn-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .syn-col:nth-child(1) .syn-dot { background: var(--ember); }
+  .syn-col:nth-child(2) .syn-dot { background: var(--gold); }
+  .syn-col:nth-child(3) .syn-dot { background: var(--spirit); }
+
+  /* === WEEK PLAN === */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  .day-card {
+    background: var(--surface);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .day-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .day-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+  .day-focus {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .day-action {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* === QUOTE === */
+  .blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 3rem 0;
+    background: var(--surface);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .blockquote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  /* === FOOTER === */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  footer strong { color: var(--gold); font-weight: 500; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .profiles-grid { grid-template-columns: 1fr; }
+    .synergy-grid { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .timeline::before { left: 20px; }
+    .timeline-item { grid-template-columns: 40px 1fr; }
+    .timeline-left { display: none; }
+    .compare-table { font-size: 0.8rem; }
+  }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    padding: 0.75rem 1.5rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Pill badges */
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.65rem;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .badge.fire { background: rgba(139,26,26,0.3); color: #F5A87C; }
+  .badge.water { background: rgba(74,158,191,0.2); color: var(--spirit-light); }
+  .badge.gold { background: rgba(201,146,44,0.15); color: var(--gold-light); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="flame-container"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Análisis Comparativo · Canales de Avivamiento</p>
+    <h1 class="hero-title">
+      <em>Daury Rosario</em><br>
+      & Vlad Savchuk
+    </h1>
+    <p class="hero-subtitle">Enseñanzas prácticas estandarizadas para una vida de avivamiento continuo — análisis temático, cuadros comparativos y líneas de tiempo espiritual</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">92</div>
+        <div class="label">Videos · Daury</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">399</div>
+        <div class="label">Videos · Vlad</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">491</div>
+        <div class="label">Total Analizados</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">12</div>
+        <div class="label">Pilares Clave</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#perfiles">Perfiles</a>
+  <a href="#comparativo">Comparativo</a>
+  <a href="#temas">Análisis Temático</a>
+  <a href="#timeline">Línea de Tiempo</a>
+  <a href="#ensenanzas">Enseñanzas</a>
+  <a href="#sinergia">Sinergia</a>
+  <a href="#plan">Plan Semanal</a>
+</nav>
+
+<!-- PERFILES -->
+<section id="perfiles">
+  <p class="section-label">01 · Perfiles</p>
+  <h2 class="section-title">Los Canales<br><em style="font-style:italic;color:var(--gold)">bajo el microscopio</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Dos voces del avivamiento contemporáneo, con estilos distintos pero con un mismo fuego: llevar al creyente a una vida sobrenatural y de victoria espiritual.</p>
+
+  <div class="profiles-grid">
+    <div class="profile-card daury">
+      <div class="profile-icon">🔥</div>
+      <div class="profile-name">Daury Rosario</div>
+      <div class="profile-handle">@DauryRosario · YouTube</div>
+      <div class="profile-metrics">
+        <div class="metric">
+          <div class="metric-val">92</div>
+          <div class="metric-lbl">Videos</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">~50K</div>
+          <div class="metric-lbl">Vistas avg.</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">55 min</div>
+          <div class="metric-lbl">Duración avg.</div>
+        </div>
+      </div>
+      <p class="profile-desc">Ministro dominicano de liberación y guerra espiritual. Su contenido es intensamente práctico: entrevistas con ex-satanistas, ministros de liberación y testimonios sobrenaturales. Su formato de entrevistas largas (~55 min) apunta a un oyente que quiere herramientas concretas para confrontar lo demoníaco. El eje central es la <em>autoridad del creyente en Cristo</em> manifestada en liberación, sueños, maldiciones generacionales y santidad radical.</p>
+      <div class="profile-tags">
+        <span class="tag highlight">Guerra Espiritual</span>
+        <span class="tag highlight">Liberación</span>
+        <span class="tag highlight">Discernimiento</span>
+        <span class="tag">Santidad</span>
+        <span class="tag">Oración Profética</span>
+        <span class="tag">Testimonios</span>
+        <span class="tag">Maldiciones Generacionales</span>
+      </div>
+    </div>
+
+    <div class="profile-card vlad">
+      <div class="profile-icon">💧</div>
+      <div class="profile-name">Vlad Savchuk</div>
+      <div class="profile-handle">@VladSavchuk · YouTube</div>
+      <div class="profile-metrics">
+        <div class="metric">
+          <div class="metric-val">399</div>
+          <div class="metric-lbl">Videos</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">—</div>
+          <div class="metric-lbl">Millones vistas</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">18 min</div>
+          <div class="metric-lbl">Duración avg.</div>
+        </div>
+      </div>
+      <p class="profile-desc">Pastor ucraniano-estadounidense con base en Hungry Generation Church (Washington). Productor de contenido sistemático y diverso: desde oración y ayuno hasta matrimonio, familia, avivamiento y discernimiento. Sus videos cortos (~18 min) son altamente optimizados para el consumo digital. Cubre un espectro más amplio de la vida cristiana, con fuerte énfasis en <em>santidad práctica, vida en el Espíritu y relaciones piadosas</em>.</p>
+      <div class="profile-tags">
+        <span class="tag highlight">Espíritu Santo</span>
+        <span class="tag highlight">Avivamiento</span>
+        <span class="tag highlight">Oración & Ayuno</span>
+        <span class="tag">Matrimonio</span>
+        <span class="tag">Liberación</span>
+        <span class="tag">Santidad</span>
+        <span class="tag">Alabanza</span>
+        <span class="tag">Liderazgo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section id="comparativo">
+  <p class="section-label">02 · Cuadro Comparativo</p>
+  <h2 class="section-title">Fuego vs. Agua:<br><em style="font-style:italic;color:var(--gold)">¿Cómo se complementan?</em></h2>
+  <div class="divider"></div>
+
+  <div class="blockquote">
+    "Daury te enseña a pelear; Vlad te enseña a vivir. Juntos forman al guerrero que sabe tanto confrontar como cultivar."
+    <cite>— Síntesis del análisis comparativo</cite>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Dimensión</th>
+        <th class="daury-col">🔥 Daury Rosario</th>
+        <th class="vlad-col">💧 Vlad Savchuk</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Enfoque Central</td>
+        <td class="daury-col">Liberación, guerra espiritual ofensiva, autoridad del creyente</td>
+        <td class="vlad-col">Vida en el Espíritu, avivamiento sostenido, formación integral</td>
+      </tr>
+      <tr>
+        <td>Audiencia Principal</td>
+        <td class="daury-col">Creyentes bajo opresión espiritual, ministros en formación</td>
+        <td class="vlad-col">Creyentes en crecimiento, líderes, familias, jóvenes</td>
+      </tr>
+      <tr>
+        <td>Formato</td>
+        <td class="daury-col">Entrevistas largas (50–70 min) con testimonios</td>
+        <td class="vlad-col">Enseñanzas directas cortas (15–25 min)</td>
+      </tr>
+      <tr>
+        <td>Tono</td>
+        <td class="daury-col">Urgente, confrontacional, profético</td>
+        <td class="vlad-col">Pastoral, sistemático, práctico-relacional</td>
+      </tr>
+      <tr>
+        <td>Herramienta #1</td>
+        <td class="daury-col">Oración de liberación y renuncia</td>
+        <td class="vlad-col">Ayuno y vida devocional continua</td>
+      </tr>
+      <tr>
+        <td>Herramienta #2</td>
+        <td class="daury-col">Armadura de Dios (Ef 6) — declaración diaria</td>
+        <td class="vlad-col">Don de lenguas y vida en el Espíritu</td>
+      </tr>
+      <tr>
+        <td>Punto de Partida</td>
+        <td class="daury-col">Rompimiento (quiebre de maldiciones, puertas cerradas)</td>
+        <td class="vlad-col">Construcción (hábitos, relaciones, carácter)</td>
+      </tr>
+      <tr>
+        <td>Tema Más Frecuente</td>
+        <td class="daury-col">Guerra espiritual / Discernimiento (70% del contenido)</td>
+        <td class="vlad-col">Guerra espiritual + Oración + Alabanza (37 + 21 + 20)</td>
+      </tr>
+      <tr>
+        <td>Biblia de Cabecera</td>
+        <td class="daury-col">Efesios 6:10-18 / Lucas 10:19</td>
+        <td class="vlad-col">Romanos 6 / Juan 15 / 1 Corintios 14</td>
+      </tr>
+      <tr>
+        <td>Cosmovisión Espiritual</td>
+        <td class="daury-col">Mundo espiritual activo: demonios, ataques, liberación</td>
+        <td class="vlad-col">Reino en expansión: Espíritu Santo edificando desde adentro</td>
+      </tr>
+      <tr>
+        <td>Debilidad Relativa</td>
+        <td class="daury-col">Menor énfasis en matrimonio, familia, mayordomía</td>
+        <td class="vlad-col">Menor profundidad en liberación demoníaca intensa</td>
+      </tr>
+      <tr>
+        <td>Fortaleza Única</td>
+        <td class="daury-col">Testimonios de primera línea de exorcismos y liberación</td>
+        <td class="vlad-col">Sistematización del avivamiento sostenible</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TEMAS -->
+<section id="temas">
+  <p class="section-label">03 · Análisis Temático</p>
+  <h2 class="section-title">¿De qué hablan<br><em style="font-style:italic;color:var(--gold)">y cuánto?</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Mapa de frecuencias temáticas de ambos canales. Las barras muestran el peso relativo de cada tema dentro del corpus total de videos analizados.</p>
+
+  <div class="chart-legend">
+    <div class="legend-item"><div class="legend-dot daury"></div> Daury Rosario (92 videos)</div>
+    <div class="legend-item"><div class="legend-dot vlad"></div> Vlad Savchuk (399 videos)</div>
+  </div>
+
+  <div class="theme-chart" id="themeChart">
+
+    <!-- GUERRA ESPIRITUAL -->
+    <div class="theme-row">
+      <div class="theme-name">Guerra Espiritual</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="72%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 72%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="37%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 37%</span>
+        </div>
+      </div>
+      <div class="theme-pct">★</div>
+    </div>
+
+    <!-- ORACIÓN -->
+    <div class="theme-row">
+      <div class="theme-name">Oración & Intercesión</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="65%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 65%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="23%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 23%</span>
+        </div>
+      </div>
+      <div class="theme-pct">★</div>
+    </div>
+
+    <!-- LIBERACIÓN -->
+    <div class="theme-row">
+      <div class="theme-name">Liberación Espiritual</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="60%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 60%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="18%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 18%</span>
+        </div>
+      </div>
+      <div class="theme-pct"></div>
+    </div>
+
+    <!-- ESPÍRITU SANTO -->
+    <div class="theme-row">
+      <div class="theme-name">Espíritu Santo</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="30%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 30%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="22%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 22%</span>
+        </div>
+      </div>
+      <div class="theme-pct"></div>
+    </div>
+
+    <!-- SANTIDAD -->
+    <div class="theme-row">
+      <div class="theme-name">Santidad & Consagración</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="20%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 20%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="15%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 15%</span>
+        </div>
+      </div>
+      <div class="theme-pct"></div>
+    </div>
+
+    <!-- AYUNO -->
+    <div class="theme-row">
+      <div class="theme-name">Ayuno Espiritual</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="15%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 15%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="14%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 14%</span>
+        </div>
+      </div>
+      <div class="theme-pct">≈</div>
+    </div>
+
+    <!-- AVIVAMIENTO -->
+    <div class="theme-row">
+      <div class="theme-name">Avivamiento</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="8%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 8%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="10%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 10%</span>
+        </div>
+      </div>
+      <div class="theme-pct">≈</div>
+    </div>
+
+    <!-- ALABANZA -->
+    <div class="theme-row">
+      <div class="theme-name">Alabanza & Adoración</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="5%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 5%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="20%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 20%</span>
+        </div>
+      </div>
+      <div class="theme-pct">▲</div>
+    </div>
+
+    <!-- MATRIMONIO/FAMILIA -->
+    <div class="theme-row">
+      <div class="theme-name">Matrimonio & Familia</div>
+      <div class="theme-bars">
+        <div class="bar-wrap">
+          <div class="bar daury" style="width:0%" data-target="5%"></div>
+          <span class="bar-label" style="color:#E8A87C">DAURY 5%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar vlad" style="width:0%" data-target="17%"></div>
+          <span class="bar-label" style="color:var(--spirit-light)">VLAD 17%</span>
+        </div>
+      </div>
+      <div class="theme-pct">▲</div>
+    </div>
+
+  </div>
+
+  <p style="font-size:0.8rem; color:var(--text-dim); margin-top:1rem">★ Área de mayor convergencia · ≈ Cobertura equilibrada · ▲ Daury cede protagonismo a Vlad</p>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <p class="section-label">04 · Línea de Tiempo Espiritual</p>
+  <h2 class="section-title">El camino del creyente<br><em style="font-style:italic;color:var(--gold)">desde el despertar al avivamiento</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Recorrido estandarizado que emerge de ambos canales: el itinerario que un creyente debe transitar para pasar del estancamiento espiritual al avivamiento continuo.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-phase">FASE 1 · VLAD</div>
+        <div class="tl-title">Diagnóstico Interior</div>
+        <div class="tl-body">Reconocer qué está bloqueando la conexión con el Espíritu Santo: pecados no confesados, distracciones digitales, actitudes del corazón. Vlad enseña que el problema más común es la <em>distracción sistemática</em> que simula devoción sin presencia.</div>
+      </div>
+      <div class="timeline-node">I</div>
+      <div class="timeline-right">
+        <div class="tl-phase">FASE 1 · DAURY</div>
+        <div class="tl-title">Reconocimiento de la Guerra</div>
+        <div class="tl-body">Entender que el vacío espiritual tiene dimensiones demoníacas activas. Daury confronta la mentira de que "solo es psicológico" — hay puertas abiertas, maldiciones heredadas y ataques reales que requieren acción espiritual, no solo introspección.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-phase">FASE 2 · VLAD</div>
+        <div class="tl-title">Arrepentimiento & Santidad</div>
+        <div class="tl-body">Romanos 6: considerarse muerto al pecado pero vivo para Dios. Vlad enseña que la santidad no es esfuerzo moral sino rendición al Espíritu. La pureza sexual, el perdón a otros y el carácter son la base del avivamiento duradero.</div>
+      </div>
+      <div class="timeline-node">II</div>
+      <div class="timeline-right">
+        <div class="tl-phase">FASE 2 · DAURY</div>
+        <div class="tl-title">Rompimiento y Renuncia</div>
+        <div class="tl-body">Identificar y renunciar verbalmente a maldiciones generacionales, pactos ocultistas y prácticas que abren puertas al enemigo. La oración de renuncia es una herramienta concreta: "Renuncio a todo pacto con [X] en el nombre de Jesús." Cierre de puertas de acceso.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-phase">FASE 3 · VLAD</div>
+        <div class="tl-title">Ayuno Estratégico</div>
+        <div class="tl-body">El ayuno no es solo abstinencia de comida — es guerra. Vlad enseña 5 acciones post-ayuno: reemplazar comidas con la Palabra, eliminar distracciones, descansar el cuerpo, mantenerse hidratado, y mantener el enfoque espiritual obtenido durante el ayuno.</div>
+      </div>
+      <div class="timeline-node">III</div>
+      <div class="timeline-right">
+        <div class="tl-phase">FASE 3 · DAURY</div>
+        <div class="tl-title">Ayuno de Liberación</div>
+        <div class="tl-body">El ayuno como herramienta específica para quiebra de cadenas generacionales. "Un día al mes de ayuno de consagración por liberación de pesadillas y ataques nocturnos." El ayuno combinado con oración de guerra crea un ambiente espiritual de victoria.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-phase">FASE 4 · VLAD</div>
+        <div class="tl-title">Vida en el Espíritu</div>
+        <div class="tl-body">Crecer en lenguas, en adoración profunda y en sensibilidad al Espíritu Santo. Vlad sistematiza el don de lenguas: lugar privado predecible, comenzar con alabanza, ceder el control de la boca por fe, practicar 10 minutos diarios, orar bajo presión.</div>
+      </div>
+      <div class="timeline-node">IV</div>
+      <div class="timeline-right">
+        <div class="tl-phase">FASE 4 · DAURY</div>
+        <div class="tl-title">Autoridad del Creyente</div>
+        <div class="tl-body">Lucas 10:19 y Efesios 6 son la base. Declarar diariamente la armadura de Dios, ejercer autoridad en sueños y espacios espirituales, construir un "arsenal de Escrituras" memorizadas para repeler ataques en tiempo real.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-phase">FASE 5 · VLAD</div>
+        <div class="tl-title">Relaciones que Sostienen</div>
+        <div class="tl-body">El avivamiento no se mantiene en soledad: matrimonio sano, familia ordenada, comunidad que se rinde cuentas. Vlad enseña que las relaciones tóxicas son la principal razón por la que creyentes talentosos apagan su fuego espiritual.</div>
+      </div>
+      <div class="timeline-node">V</div>
+      <div class="timeline-right">
+        <div class="tl-phase">FASE 5 · DAURY</div>
+        <div class="tl-title">Comunidad de Guerra</div>
+        <div class="tl-body">Buscar cobertura espiritual, grupos de intercesión, líderes espirituales maduros. Ningún creyente puede sostener la victoria en aislamiento. La "comunidad de guerra" con rendición de cuentas es el escudo humano contra las recaídas post-liberación.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-phase">FASE 6 · VLAD</div>
+        <div class="tl-title">Mantenerse en Fuego</div>
+        <div class="tl-body">El horno de fuego (Daniel 3): el avivamiento se prueba en la persecución, no solo en los momentos de gloria. Declarar que Dios puede librar, pero confiar aún si no lo hace. El fuego que no se prueba no es confiable.</div>
+      </div>
+      <div class="timeline-node">VI</div>
+      <div class="timeline-right">
+        <div class="tl-phase">FASE 6 · DAURY</div>
+        <div class="tl-title">Victoria Permanente</div>
+        <div class="tl-body">La vigilancia espiritual continua: sellamiento nocturno antes de dormir, diario de sueños espirituales, declaración matutina de Efesios 6. La victoria no es un evento sino una postura permanente mantenida mediante disciplinas espirituales diarias.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENSEÑANZAS -->
+<section id="ensenanzas">
+  <p class="section-label">05 · Enseñanzas Prácticas</p>
+  <h2 class="section-title">Los 12 pilares<br><em style="font-style:italic;color:var(--gold)">del avivamiento aplicable</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Enseñanzas estandarizadas y consolidadas de ambos canales. Cada pilar incluye los pasos concretos extraídos de sus accionables.</p>
+
+  <div class="practices-grid">
+
+    <div class="practice-card">
+      <div class="practice-num">01</div>
+      <div class="practice-category">Fundamento · Oración</div>
+      <div class="practice-title">La Oración que Abre los Cielos</div>
+      <p class="practice-body">Ni Daury ni Vlad creen en la oración rutinaria sin presencia. Ambos convergen en que la oración efectiva es relacional, no técnica — escuchar tanto como pedir, alinear peticiones con la voluntad de Dios.</p>
+      <ul class="practice-steps">
+        <li>Elimina las repeticiones vacías; identifica si estás orando a Dios o realizando un ritual</li>
+        <li>Dedica los primeros 5 minutos a escuchar en silencio antes de pedir</li>
+        <li>Practica la oración en el Espíritu (lenguas o alabanza profética) como entrada a lo sobrenatural</li>
+        <li>Lleva un diario de oraciones contestadas para fortalecer la fe</li>
+        <li>Establece las 3am como hora de intercesión semanal (Daury: "lo que sucede en esa hora tiene peso eterno")</li>
+      </ul>
+      <span class="source-tag both">AMBOS</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">02</div>
+      <div class="practice-category">Guerra · Liberación</div>
+      <div class="practice-title">Cerrar Puertas al Enemigo</div>
+      <p class="practice-body">El principio más práctico de Daury: el enemigo necesita "legalidad" para operar. Identificar y cerrar esas puertas es la base de toda liberación duradera.</p>
+      <ul class="practice-steps">
+        <li>Haz un inventario de puertas abiertas: ocultismo, pornografía, pactos involuntarios, amargura</li>
+        <li>Renuncia verbalmente en oración: "En el nombre de Jesús renuncio a todo acuerdo con [X]"</li>
+        <li>Elimina objetos físicos relacionados (música, imágenes, libros de ocultismo)</li>
+        <li>Busca un ministro de liberación para puertas de herencia familiar</li>
+        <li>Confiesa a alguien de confianza lo que cerraste — la confesión verbal sella la liberación</li>
+      </ul>
+      <span class="source-tag daury">DAURY</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">03</div>
+      <div class="practice-category">Disciplina · Ayuno</div>
+      <div class="practice-title">El Ayuno que Quebranta Cadenas</div>
+      <p class="practice-body">Ambos canales coinciden: el ayuno no es dieta espiritual, es arma de guerra. Vlad lo sistematiza; Daury lo conecta a la liberación generacional.</p>
+      <ul class="practice-steps">
+        <li>Comienza con ayuno de 1 día (agua + jugo) cada semana o quincena</li>
+        <li>Reemplaza cada comida con 30 minutos de Palabra o oración</li>
+        <li>Define un propósito específico antes de comenzar: ¿qué está siendo quebrantado?</li>
+        <li>Elimina todas las distracciones digitales durante el ayuno</li>
+        <li>Al terminar, no retomes hábitos negativos — el ayuno creó espacio; llénalo con algo de Dios</li>
+      </ul>
+      <span class="source-tag both">AMBOS</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">04</div>
+      <div class="practice-category">Identidad · Autoridad</div>
+      <div class="practice-title">La Armadura de Dios — Diaria</div>
+      <p class="practice-body">Daury enseña que declarar Efesios 6:10-18 cada mañana no es solo metáfora — es activación espiritual real. El creyente que no se viste cada día va a la guerra en ropa civil.</p>
+      <ul class="practice-steps">
+        <li>Cada mañana, declara en voz alta Efesios 6:10-18 como oración de cobertura</li>
+        <li>Construye un "arsenal de versículos" de 10-15 textos sobre autoridad memorizado</li>
+        <li>Cuando el pensamiento de derrota llegue, rebátelo con el versículo correspondiente en voz alta</li>
+        <li>Practica reprender en el nombre de Jesús en oración privada — no solo cuando ya estás bajo ataque</li>
+        <li>Declara Lucas 10:19 sobre tu familia, trabajo y casa semanalmente</li>
+      </ul>
+      <span class="source-tag daury">DAURY</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">05</div>
+      <div class="practice-category">Intimidad · Espíritu</div>
+      <div class="practice-title">Crecer en el Don de Lenguas</div>
+      <p class="practice-body">Vlad tiene la enseñanza más sistemática sobre el don de lenguas como práctica espiritual diaria, no evento esporádico. Es oración perfecta que edifica aún sin entendimiento.</p>
+      <ul class="practice-steps">
+        <li>Crea un lugar y tiempo fijo de oración en lenguas (10-15 min/día)</li>
+        <li>Comienza con alabanza en tu idioma, luego cede el control de tu boca por fe</li>
+        <li>Ora en lenguas bajo presión o ansiedad — es el idioma que el enemigo no entiende</li>
+        <li>No evalúes la "calidad" de tus lenguas — evalúa la paz que producen</li>
+        <li>Combina con canto en el Espíritu para entrar en adoración profunda</li>
+      </ul>
+      <span class="source-tag vlad">VLAD</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">06</div>
+      <div class="practice-category">Mente · Renovación</div>
+      <div class="practice-title">Destruir Fortalezas Mentales</div>
+      <p class="practice-body">Daury enseña que la mayor batalla es en la mente. Las fortalezas son patrones de pensamiento instalados por el enemigo que el creyente ha aceptado como verdad. Se destruyen con 2 Corintios 10:4-5.</p>
+      <ul class="practice-steps">
+        <li>Identifica los 3 pensamientos negativos más recurrentes en tu vida</li>
+        <li>Busca el versículo que contradice cada uno y memorízalo</li>
+        <li>Durante 21 días, declara la verdad bíblica cada vez que el pensamiento negativo aparezca</li>
+        <li>Renúncia verbalmente a "tomar cautivo" cada pensamiento — no lo discutas, lo capturas</li>
+        <li>Lleva un diario de victorias mentales para rastrear el progreso</li>
+      </ul>
+      <span class="source-tag daury">DAURY</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">07</div>
+      <div class="practice-category">Carácter · Santidad</div>
+      <div class="practice-title">Vencer la Carne — Romanos 6</div>
+      <p class="practice-body">Vlad enseña que el creyente no lucha por la victoria sino desde la victoria. El principio de "reckon yourself dead" (considerarte muerto al pecado) cambia el paradigma de la santidad: no es esfuerzo moral sino rendición de identidad.</p>
+      <ul class="practice-steps">
+        <li>Empieza el día declarando: "Estoy muerto al pecado pero vivo para Dios" (Romanos 6:11)</li>
+        <li>No preguntes "¿cómo resisto esto?" sino "¿qué significa que estoy muerto a esto?"</li>
+        <li>Presenta tus miembros físicamente como instrumentos de justicia (Romanos 6:13)</li>
+        <li>Identifica el detonador específico de cada patrón de pecado y elimínalo antes de que active</li>
+        <li>Rinde cuentas a alguien sobre tu lucha específica — la oscuridad huye en la luz</li>
+      </ul>
+      <span class="source-tag vlad">VLAD</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">08</div>
+      <div class="practice-category">Discernimiento · Sueños</div>
+      <div class="practice-title">Autoridad Espiritual en Sueños</div>
+      <p class="practice-body">Uno de los temas más únicos de Daury: el ámbito del sueño como campo de batalla espiritual activo, no pasivo. El creyente puede ejercer autoridad incluso dormido.</p>
+      <ul class="practice-steps">
+        <li>Antes de dormir: ora de cobertura, sella tu mente y espíritu verbalmente</li>
+        <li>Mantén un diario junto a la cama para anotar sueños al despertar</li>
+        <li>Si el sueño fue opresivo: no lo repases mentalmente; reprende en el nombre de Jesús al despertar</li>
+        <li>Si el sueño fue espiritual: busca el símbolo bíblico correspondiente</li>
+        <li>Un día al mes: ayuno específico por liberación de pesadillas y ataques nocturnos</li>
+      </ul>
+      <span class="source-tag daury">DAURY</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">09</div>
+      <div class="practice-category">Adoración · Fuego</div>
+      <div class="practice-title">La Alabanza como Arma de Guerra</div>
+      <p class="practice-body">Mientras Vlad la enseña como práctica de avivamiento sostenido, Daury la presenta como arma ofensiva: la alabanza confunde al enemigo, como en 2 Crónicas 20. Ambos la consideran esencial.</p>
+      <ul class="practice-steps">
+        <li>Crea una lista de adoración de 20-30 min para tus tiempos de batalla espiritual</li>
+        <li>Cuando sientas depresión espiritual: no ores primero, adora primero — el ambiente cambia</li>
+        <li>Practica el sacrificio de alabanza (Hebreos 13:15): adorar cuando no sientes nada</li>
+        <li>Incorpora música de adoración como fondo en casa para mantener la atmósfera</li>
+        <li>Una vez a la semana: sesión de adoración de 1 hora sin peticiones — solo alabanza</li>
+      </ul>
+      <span class="source-tag both">AMBOS</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">10</div>
+      <div class="practice-category">Familia · Protección</div>
+      <div class="practice-title">Blindar el Hogar Espiritualmente</div>
+      <p class="practice-body">Daury enseña que el enemigo tiene estrategias específicas contra la familia cristiana. Vlad complementa con la dimensión de paternidad y modelos de rol. El hogar no es solo un lugar físico — es un territorio espiritual.</p>
+      <ul class="practice-steps">
+        <li>Ora por cobertura sobre cada miembro de la familia por nombre cada mañana</li>
+        <li>Declara Lucas 10:19 y Salmo 91 sobre tu hogar semanalmente</li>
+        <li>Identifica patrones disfuncionales hereditarios en tu familia de origen</li>
+        <li>Establece el altar familiar: oración y Palabra diaria como familia</li>
+        <li>Padres: evalúa el tiempo de calidad real con tus hijos — no solo presencia física</li>
+      </ul>
+      <span class="source-tag both">AMBOS</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">11</div>
+      <div class="practice-category">Perseverancia · Fe</div>
+      <div class="practice-title">No Rendirse en la Sequedad</div>
+      <p class="practice-body">Ambos canales tocan el tema de la sequedad espiritual — el período entre la siembra y la cosecha. Vlad lo llama "el horno de fuego"; Daury lo presenta como "el proceso silencioso de Dios."</p>
+      <ul class="practice-steps">
+        <li>Distingue entre sequedad como consecuencia de pecado y sequedad como temporada de Dios</li>
+        <li>Si es temporal de Dios: no abandones tus disciplinas — el hábito mantendrá la fe cuando el sentimiento desaparece</li>
+        <li>Lleva un registro de promesas bíblicas recibidas y reléelas en la sequedad</li>
+        <li>Comparte lo que Dios ha hecho (testimonios) — la memoria de Dios alimenta la fe presente</li>
+        <li>Declara: "Dios puede librarme, pero aunque no lo haga, no cambio mi postura"</li>
+      </ul>
+      <span class="source-tag both">AMBOS</span>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-num">12</div>
+      <div class="practice-category">Misión · Evangelismo</div>
+      <div class="practice-title">El Avivamiento se Derrama</div>
+      <p class="practice-body">El avivamiento personal que no se comparte se apaga. Vlad enseña evangelismo práctico; Daury enseña que cada creyente liberado tiene la responsabilidad de liberar a otros.</p>
+      <ul class="practice-steps">
+        <li>Comparte tu testimonio de liberación o transformación con al menos 3 personas este mes</li>
+        <li>Ora específicamente por 3 personas no creyentes por nombre, cada día</li>
+        <li>Aprende a compartir el evangelio en 2-3 minutos — sin sermón, con historia personal</li>
+        <li>Apoya ministerios de liberación con tiempo, recursos o intercesión</li>
+        <li>Recuerda: un creyente en fuego enciende a otros — la evangelización más efectiva es la pasión visible</li>
+      </ul>
+      <span class="source-tag both">AMBOS</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SINERGIA -->
+<section id="sinergia">
+  <p class="section-label">06 · Mapa de Sinergia</p>
+  <h2 class="section-title">Lo que uno tiene<br><em style="font-style:italic;color:var(--gold)">y el otro necesita</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">La sinergia de ambos canales es más poderosa que cada uno por separado. Daury llena los vacíos de Vlad en liberación intensa; Vlad llena los vacíos de Daury en formación holística.</p>
+
+  <div class="synergy-grid">
+    <div class="syn-col">
+      <div class="syn-col-title">🔥 DAURY TIENE</div>
+      <div class="syn-item"><div class="syn-dot"></div>Testimonios de primera línea de liberación real</div>
+      <div class="syn-item"><div class="syn-dot"></div>Herramientas para maldiciones generacionales</div>
+      <div class="syn-item"><div class="syn-dot"></div>Autoridad en sueños y esfera espiritual nocturna</div>
+      <div class="syn-item"><div class="syn-dot"></div>Confrontación directa de engaños doctrinales</div>
+      <div class="syn-item"><div class="syn-dot"></div>Estrategias de guerra espiritual ofensiva</div>
+      <div class="syn-item"><div class="syn-dot"></div>Discernimiento de ataques demoníacos específicos</div>
+    </div>
+    <div class="syn-col">
+      <div class="syn-col-title" style="text-align:center">⚡ ZONA COMPARTIDA</div>
+      <div class="syn-item"><div class="syn-dot"></div>Ayuno como arma espiritual</div>
+      <div class="syn-item"><div class="syn-dot"></div>Oración efectiva y persistente</div>
+      <div class="syn-item"><div class="syn-dot"></div>Armadura de Dios (Ef 6)</div>
+      <div class="syn-item"><div class="syn-dot"></div>Discernimiento espiritual</div>
+      <div class="syn-item"><div class="syn-dot"></div>Santidad como base del poder</div>
+      <div class="syn-item"><div class="syn-dot"></div>Comunidad y cobertura espiritual</div>
+      <div class="syn-item"><div class="syn-dot"></div>Perseverancia en la fe</div>
+    </div>
+    <div class="syn-col">
+      <div class="syn-col-title" style="text-align:right">VLAD TIENE 💧</div>
+      <div class="syn-item" style="justify-content:flex-end"><div class="syn-dot" style="order:2"></div>Sistema para vida en el Espíritu (lenguas, alabanza)</div>
+      <div class="syn-item" style="justify-content:flex-end"><div class="syn-dot" style="order:2"></div>Formación de matrimonio y familia piadosa</div>
+      <div class="syn-item" style="justify-content:flex-end"><div class="syn-dot" style="order:2"></div>Estructura para mantenerse en fuego a largo plazo</div>
+      <div class="syn-item" style="justify-content:flex-end"><div class="syn-dot" style="order:2"></div>Crecimiento espiritual sistemático (avivamiento)</div>
+      <div class="syn-item" style="justify-content:flex-end"><div class="syn-dot" style="order:2"></div>Enseñanza sobre relaciones sanas y liderazgo</div>
+      <div class="syn-item" style="justify-content:flex-end"><div class="syn-dot" style="order:2"></div>Doctrina sólida y apologética</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN SEMANAL -->
+<section id="plan">
+  <p class="section-label">07 · Plan de Aplicación</p>
+  <h2 class="section-title">Semana de Avivamiento:<br><em style="font-style:italic;color:var(--gold)">7 días, 7 pilares</em></h2>
+  <div class="divider"></div>
+  <p class="section-intro">Un plan semanal práctico que integra las enseñanzas de ambos canales. Cada día combina un pilar central con acciones concretas de 20-40 minutos.</p>
+
+  <div class="week-grid">
+    <div class="day-card">
+      <div class="day-name">LUNES</div>
+      <div class="day-icon">🛡️</div>
+      <div class="day-focus">Armadura & Autoridad</div>
+      <div class="day-action">Declara Ef 6:10-18 en voz alta. Identifica 1 área de vulnerabilidad. Renuncia verbalmente.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">MARTES</div>
+      <div class="day-icon">🔥</div>
+      <div class="day-focus">Ayuno & Quiebre</div>
+      <div class="day-action">Ayuno de 1 comida. Usa ese tiempo en oración de guerra específica por una cadena.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">MIÉRCOLES</div>
+      <div class="day-icon">🕊️</div>
+      <div class="day-focus">Espíritu Santo</div>
+      <div class="day-action">30 min de adoración. Practica oración en lenguas. Escucha 10 min en silencio.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">JUEVES</div>
+      <div class="day-icon">📖</div>
+      <div class="day-focus">Renovación Mental</div>
+      <div class="day-action">Lee Romanos 6 completo. Declara los 3 versículos que contradicen tus fortalezas.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">VIERNES</div>
+      <div class="day-icon">🏠</div>
+      <div class="day-focus">Familia & Hogar</div>
+      <div class="day-action">Ora por cada miembro por nombre. Declara Salmo 91 sobre el hogar. Altar familiar.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">SÁBADO</div>
+      <div class="day-icon">⚔️</div>
+      <div class="day-focus">Guerra Espiritual</div>
+      <div class="day-action">Repasa tu diario espiritual. Identifica patrones de ataque. Ora con intercesor.</div>
+    </div>
+    <div class="day-card">
+      <div class="day-name">DOMINGO</div>
+      <div class="day-icon">🌅</div>
+      <div class="day-focus">Testimonio & Misión</div>
+      <div class="day-action">Comparte 1 testimonio. Ora por 3 no creyentes por nombre. Evalúa la semana.</div>
+    </div>
+  </div>
+
+  <div class="blockquote" style="margin-top:3rem">
+    "El avivamiento no es un evento que esperas — es un estilo de vida que construyes día a día, piedra sobre piedra, victoria sobre victoria. Daury te muestra cómo pelear por él; Vlad te muestra cómo sostenerlo."
+    <cite>— Síntesis del análisis · Daury Rosario & Vlad Savchuk</cite>
+  </div>
+</section>
+
+<footer>
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--text); margin-bottom:0.5rem">
+    "Si el Señor no edificare la casa, en vano trabajan los que la edifican." — Salmo 127:1
+  </p>
+  <p>Análisis basado en <strong>92 videos de Daury Rosario</strong> y <strong>399 videos de Vlad Savchuk</strong> · Generado para uso en disciplipado y formación espiritual</p>
+</footer>
+
+<script>
+  // Animate bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.bar[data-target]');
+        bars.forEach(bar => {
+          const target = bar.getAttribute('data-target');
+          setTimeout(() => {
+            bar.style.width = target;
+          }, 100);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const chartEl = document.getElementById('themeChart');
+  if (chartEl) observer.observe(chartEl);
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
